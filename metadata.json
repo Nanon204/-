@@ -1,0 +1,6 @@
+{
+  "name": "EV Care CRM & Appointment System",
+  "description": "ระบบบริหารจัดการศูนย์รถยนต์ครบวงจร พร้อมเชื่อมต่อ Google Sheets Web App, ระบบสิทธิ์ RBAC 3 ระดับ, ตรวจเช็คมาตรฐานรถยนต์, คลังอะไหล่, KPI พนักงาน และสรุปสถิติแดชบอร์ด",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

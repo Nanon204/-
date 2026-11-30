@@ -1,0 +1,939 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #0f1115;
+  color: #f3f4f6;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Sleek Dark Gray Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #14171d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b303c;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3c4353;
+}
+
+/* ============================================================================
+   Light Mode ("โหมดสว่าง"): White Window/Card Backgrounds + Pastel Theme System
+   Covers all modules: Headings, Buttons, Links, Status Badges & Bars/Charts
+   ============================================================================ */
+body.light,
+.light {
+  color-scheme: light;
+  background-color: #ffffff;
+  color: #1e293b;
+}
+
+.light ::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* 1. White Window, Card, Modal & Container Backgrounds */
+.light main,
+.light aside,
+.light header,
+.light .bg-zinc-950,
+.light .bg-slate-950,
+.light .bg-zinc-900,
+.light .bg-slate-900,
+.light .bg-zinc-850,
+.light .bg-slate-850,
+.light [class*="bg-zinc-950/"],
+.light [class*="bg-slate-950/"],
+.light [class*="bg-zinc-900/"],
+.light [class*="bg-slate-900/"],
+.light [class*="bg-zinc-850/"],
+.light [class*="bg-slate-850/"],
+.light [class*="from-zinc-800"] {
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+
+/* Keep modal backdrop overlays softly dimmed instead of solid white */
+.light div.fixed.inset-0[class*="bg-zinc-950"],
+.light div.fixed.inset-0[class*="bg-slate-950"] {
+  background-color: rgba(15, 23, 42, 0.34) !important;
+}
+
+/* Neutral soft white-slate surfaces for secondary nested containers */
+.light .bg-zinc-800,
+.light .bg-slate-800,
+.light [class*="bg-zinc-800/"],
+.light [class*="bg-slate-800/"] {
+  background-color: #f8faff !important;
+}
+
+/* Single-elevation hairline borders & subtle white card shadow */
+.light main .rounded-2xl[class*="border"],
+.light main .rounded-3xl[class*="border"] {
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.04);
+}
+
+.light [class*="border-zinc-8"],
+.light [class*="border-zinc-7"],
+.light [class*="border-slate-8"],
+.light [class*="border-slate-7"],
+.light .divide-zinc-800 > :not(:last-child),
+.light .divide-slate-800 > :not(:last-child),
+.light [class*="divide-zinc-800/"] > :not(:last-child),
+.light [class*="divide-slate-800/"] > :not(:last-child) {
+  border-color: #e5ebf5 !important;
+}
+
+/* 2. Pastel Headings (ส่วนหัวข้อ) */
+.light h1,
+.light h2,
+.light h3,
+.light h4 {
+  color: #3e4c8a !important;
+  text-wrap: balance;
+}
+
+/* Clean Readable Body Typography on White Surfaces */
+.light .text-zinc-100,
+.light .text-slate-100 {
+  color: #1e293b !important;
+}
+
+.light .text-zinc-200,
+.light .text-slate-200 {
+  color: #334155 !important;
+}
+
+.light .text-zinc-300,
+.light .text-slate-300 {
+  color: #475569 !important;
+}
+
+.light .text-zinc-400,
+.light .text-slate-400 {
+  color: #5b6982 !important;
+}
+
+.light .text-zinc-500,
+.light .text-slate-500,
+.light .text-zinc-600 {
+  color: #7c8aa3 !important;
+}
+
+/* Crisp White Inputs, Selects & Textareas */
+.light input,
+.light select,
+.light textarea {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border-color: #d6e0ef !important;
+}
+
+.light input::placeholder,
+.light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.light input:focus,
+.light select:focus,
+.light textarea:focus {
+  border-color: #93c5fd !important;
+  box-shadow: 0 0 0 2px rgba(165, 180, 252, 0.28) !important;
+}
+
+/* 3. Pastel Buttons across all modules (ปุ่มกดโทนพาสเทล) */
+/* Primary / Emerald / Mint-Sky Pastel */
+.light button.bg-emerald-600,
+.light button.bg-emerald-500,
+.light button.bg-emerald-700,
+.light button[class*="from-emerald-600"],
+.light button[class*="from-emerald-500"],
+.light button[class*="bg-emerald-600/"] {
+  background: linear-gradient(135deg, #d1fae5 0%, #dbeafe 100%) !important;
+  color: #0f4c3a !important;
+  border: 1px solid #99e8c7 !important;
+  box-shadow: 0 2px 6px rgba(110, 231, 183, 0.22) !important;
+}
+
+.light button.bg-emerald-600:hover,
+.light button.bg-emerald-500:hover,
+.light button.bg-emerald-700:hover,
+.light button[class*="from-emerald-600"]:hover,
+.light button[class*="from-emerald-500"]:hover,
+.light button[class*="bg-emerald-600/"]:hover {
+  background: linear-gradient(135deg, #bbf7d0 0%, #bfdbfe 100%) !important;
+}
+
+.light button.bg-emerald-600 *,
+.light button.bg-emerald-500 *,
+.light button.bg-emerald-700 *,
+.light button[class*="from-emerald-600"] *,
+.light button[class*="from-emerald-500"] *,
+.light button[class*="bg-emerald-600/"] * {
+  color: #0f4c3a !important;
+}
+
+/* Cyan / Sky Pastel Buttons */
+.light button.bg-cyan-600,
+.light button.bg-cyan-500,
+.light button[class*="bg-cyan-600/"] {
+  background-color: #d7f1fe !important;
+  color: #0c4a6e !important;
+  border: 1px solid #9ddcfb !important;
+}
+
+.light button.bg-cyan-600:hover,
+.light button.bg-cyan-500:hover,
+.light button[class*="bg-cyan-600/"]:hover {
+  background-color: #bae6fd !important;
+}
+
+.light button.bg-cyan-600 *,
+.light button.bg-cyan-500 *,
+.light button[class*="bg-cyan-600/"] * {
+  color: #0c4a6e !important;
+}
+
+/* Teal / Aqua Pastel Buttons */
+.light button.bg-teal-600,
+.light button.bg-teal-500,
+.light button[class*="bg-teal-600/"] {
+  background-color: #ccf7f0 !important;
+  color: #115e59 !important;
+  border: 1px solid #8be8dc !important;
+}
+
+.light button.bg-teal-600:hover,
+.light button.bg-teal-500:hover {
+  background-color: #b0efe5 !important;
+}
+
+.light button.bg-teal-600 *,
+.light button.bg-teal-500 * {
+  color: #115e59 !important;
+}
+
+/* Amber / Peach-Butter Pastel Buttons */
+.light button.bg-amber-600,
+.light button.bg-amber-500,
+.light button[class*="bg-amber-600/"] {
+  background-color: #fef0c7 !important;
+  color: #78350f !important;
+  border: 1px solid #f7d37e !important;
+}
+
+.light button.bg-amber-600:hover,
+.light button.bg-amber-500:hover,
+.light button[class*="bg-amber-600/"]:hover {
+  background-color: #fde68a !important;
+}
+
+.light button.bg-amber-600 *,
+.light button.bg-amber-500 *,
+.light button[class*="bg-amber-600/"] * {
+  color: #78350f !important;
+}
+
+/* Rose / Blush Pastel Buttons */
+.light button.bg-rose-600,
+.light button.bg-rose-500,
+.light button[class*="bg-rose-600/"],
+.light button[class*="bg-rose-500/"] {
+  background-color: #ffe4e9 !important;
+  color: #9f1239 !important;
+  border: 1px solid #fec7d4 !important;
+}
+
+.light button.bg-rose-600:hover,
+.light button.bg-rose-500:hover,
+.light button[class*="bg-rose-600/"]:hover,
+.light button[class*="bg-rose-500/"]:hover {
+  background-color: #fecdd8 !important;
+}
+
+.light button.bg-rose-600 *,
+.light button.bg-rose-500 *,
+.light button[class*="bg-rose-600/"] *,
+.light button[class*="bg-rose-500/"] * {
+  color: #9f1239 !important;
+}
+
+/* Indigo / Periwinkle Pastel Buttons */
+.light button.bg-indigo-600,
+.light button.bg-indigo-500 {
+  background-color: #e2e8ff !important;
+  color: #3730a3 !important;
+  border: 1px solid #c7d2fe !important;
+}
+
+.light button.bg-indigo-600:hover,
+.light button.bg-indigo-500:hover {
+  background-color: #d2dcff !important;
+}
+
+.light button.bg-indigo-600 *,
+.light button.bg-indigo-500 * {
+  color: #3730a3 !important;
+}
+
+/* Purple & Blue Pastel Buttons */
+.light button.bg-purple-600,
+.light button.bg-purple-500,
+.light button[class*="bg-purple-"] {
+  background-color: #f3e8ff !important;
+  color: #6b21a8 !important;
+  border: 1px solid #e4ccff !important;
+}
+
+.light button.bg-blue-600,
+.light button.bg-blue-500,
+.light button[class*="bg-blue-600/"] {
+  background-color: #dbeafe !important;
+  color: #1e40af !important;
+  border: 1px solid #bfdbfe !important;
+}
+
+/* Secondary / Neutral Pill & Action Buttons -> Soft Periwinkle-Ice Pastel */
+.light button.bg-zinc-950,
+.light button.bg-zinc-900,
+.light button.bg-zinc-800,
+.light button.bg-slate-950,
+.light button.bg-slate-900,
+.light button.bg-slate-800,
+.light button[class*="bg-zinc-950/"],
+.light button[class*="bg-zinc-900/"],
+.light button[class*="bg-zinc-800/"] {
+  background-color: #f1f5ff !important;
+  color: #3b4c7a !important;
+  border-color: #dbe4fa !important;
+}
+
+.light button.bg-zinc-950:hover,
+.light button.bg-zinc-900:hover,
+.light button.bg-zinc-800:hover,
+.light button.bg-slate-950:hover,
+.light button.bg-slate-900:hover,
+.light button.bg-slate-800:hover,
+.light button[class*="bg-zinc-950/"]:hover,
+.light button[class*="bg-zinc-900/"]:hover,
+.light button[class*="bg-zinc-800/"]:hover {
+  background-color: #e4edff !important;
+  color: #313f6e !important;
+}
+
+.light button:disabled {
+  background: #f1f5f9 !important;
+  color: #94a3b8 !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: none !important;
+}
+
+/* Floating Quick Action Circular Buttons (Bottom-Right FAB group) */
+.light button .rounded-full.bg-emerald-600 {
+  background-color: #ccf7e3 !important;
+  color: #0f4c3a !important;
+  border: 1px solid #8ce6be !important;
+}
+.light button .rounded-full.bg-cyan-600 {
+  background-color: #d4effd !important;
+  color: #0c4a6e !important;
+  border: 1px solid #93d5f7 !important;
+}
+.light button .rounded-full.bg-amber-600 {
+  background-color: #fef0c7 !important;
+  color: #78350f !important;
+  border: 1px solid #f7d37e !important;
+}
+.light button .rounded-full.bg-indigo-600,
+.light button.rounded-full.bg-indigo-600 {
+  background-color: #e2e8ff !important;
+  color: #3730a3 !important;
+  border: 1px solid #c7d2fe !important;
+}
+
+/* Preserve Focus Mode #b0e4f2 container with high-contrast inactive text */
+.light .bg-\[\#b0e4f2\] {
+  background-color: #b0e4f2 !important;
+  border-color: #8ccfe3 !important;
+}
+.light .bg-\[\#b0e4f2\] button:not(.bg-emerald-600) {
+  color: #164e63 !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+/* 4. Pastel Sidebar & Header Bars (แถบเมนูด้านข้าง & แถบบน) */
+.light aside > div:first-child {
+  background-color: #f6f8ff !important;
+  border-color: #e5ebf5 !important;
+}
+
+.light aside nav button {
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  color: #4b5a78 !important;
+}
+
+.light aside nav button:hover {
+  background-color: #f3efff !important;
+  color: #4f46e5 !important;
+}
+
+.light aside nav button[class*="from-emerald-600"] {
+  background: linear-gradient(135deg, #d7fae9 0%, #e0f0ff 100%) !important;
+  color: #115e59 !important;
+  border: 1px solid #a7f3d0 !important;
+  box-shadow: 0 2px 8px rgba(167, 243, 208, 0.25) !important;
+}
+
+.light aside nav button[class*="from-emerald-600"] * {
+  color: #115e59 !important;
+}
+
+.light aside > div:last-child {
+  background-color: #ffffff !important;
+}
+
+.light aside > div:last-child > div {
+  background-color: #f6f8ff !important;
+  border-color: #e1e8f8 !important;
+}
+
+/* 5. Pastel Links & Text Action Links (การเชื่อมโยงลิงค์ต่างๆ) */
+.light a,
+.light button.text-emerald-400:not([class*="bg-"]),
+.light button.text-cyan-400:not([class*="bg-"]),
+.light button.text-amber-400:not([class*="bg-"]),
+.light button.text-rose-400:not([class*="bg-"]),
+.light button.text-indigo-400:not([class*="bg-"]),
+.light button.text-purple-400:not([class*="bg-"]),
+.light button.text-teal-400:not([class*="bg-"]),
+.light button.text-zinc-300:not([class*="bg-"]) {
+  color: #4b5fc4 !important;
+}
+
+.light a:hover,
+.light button.text-emerald-400:not([class*="bg-"]):hover,
+.light button.text-cyan-400:not([class*="bg-"]):hover,
+.light button.text-amber-400:not([class*="bg-"]):hover,
+.light button.text-rose-400:not([class*="bg-"]):hover,
+.light button.text-indigo-400:not([class*="bg-"]):hover,
+.light button.text-purple-400:not([class*="bg-"]):hover,
+.light button.text-teal-400:not([class*="bg-"]):hover {
+  color: #3730a3 !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 6. Pastel Status Indicators, Badges, Alerts & Cards (การแสดงสถานะทุกโมดูล) */
+.light .bg-emerald-500\/10,
+.light .bg-emerald-500\/15,
+.light .bg-emerald-500\/20,
+.light .bg-emerald-500\/5,
+.light .bg-emerald-950\/20,
+.light .bg-emerald-950\/40,
+.light .bg-emerald-950\/80 {
+  background-color: #dcfce7 !important;
+  border-color: #a7f3d0 !important;
+  color: #065f46 !important;
+}
+
+.light .bg-cyan-500\/10,
+.light .bg-cyan-500\/15,
+.light .bg-cyan-500\/20 {
+  background-color: #e0f2fe !important;
+  border-color: #bae6fd !important;
+  color: #075985 !important;
+}
+
+.light .bg-teal-500\/10,
+.light .bg-teal-500\/15,
+.light .bg-teal-500\/20,
+.light .bg-teal-950\/60,
+.light .bg-teal-950\/80 {
+  background-color: #ccfbf1 !important;
+  border-color: #99f6e4 !important;
+  color: #115e59 !important;
+}
+
+.light .bg-amber-500\/10,
+.light .bg-amber-500\/15,
+.light .bg-amber-500\/20,
+.light .bg-amber-950\/30 {
+  background-color: #fef3c7 !important;
+  border-color: #fde68a !important;
+  color: #92400e !important;
+}
+
+.light .bg-rose-500\/10,
+.light .bg-rose-500\/15,
+.light .bg-rose-500\/20,
+.light .bg-rose-950\/20 {
+  background-color: #ffe4e6 !important;
+  border-color: #fecdd3 !important;
+  color: #9f1239 !important;
+}
+
+.light .bg-indigo-500\/10,
+.light .bg-indigo-500\/15,
+.light .bg-indigo-500\/20 {
+  background-color: #e0e7ff !important;
+  border-color: #c7d2fe !important;
+  color: #3730a3 !important;
+}
+
+.light .bg-purple-500\/10,
+.light .bg-purple-500\/15,
+.light .bg-purple-500\/20 {
+  background-color: #f3e8ff !important;
+  border-color: #e9d5ff !important;
+  color: #6b21a8 !important;
+}
+
+.light .bg-blue-500\/10,
+.light .bg-blue-500\/15,
+.light .bg-blue-500\/20 {
+  background-color: #dbeafe !important;
+  border-color: #bfdbfe !important;
+  color: #1e40af !important;
+}
+
+.light .bg-slate-500\/15,
+.light .bg-slate-500\/20 {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #334155 !important;
+}
+
+/* Status Select Dropdowns inside Tables */
+.light select.text-emerald-400,
+.light select.text-emerald-300 {
+  background-color: #dcfce7 !important;
+  color: #065f46 !important;
+  border-color: #a7f3d0 !important;
+}
+.light select.text-cyan-400,
+.light select.text-cyan-300 {
+  background-color: #e0f2fe !important;
+  color: #075985 !important;
+  border-color: #bae6fd !important;
+}
+.light select.text-amber-400,
+.light select.text-amber-300 {
+  background-color: #fef3c7 !important;
+  color: #92400e !important;
+  border-color: #fde68a !important;
+}
+.light select.text-rose-400,
+.light select.text-rose-300 {
+  background-color: #ffe4e6 !important;
+  color: #9f1239 !important;
+  border-color: #fecdd3 !important;
+}
+.light select.text-purple-400,
+.light select.text-purple-300 {
+  background-color: #f3e8ff !important;
+  color: #6b21a8 !important;
+  border-color: #e9d5ff !important;
+}
+.light select.text-blue-400,
+.light select.text-blue-300 {
+  background-color: #dbeafe !important;
+  color: #1e40af !important;
+  border-color: #bfdbfe !important;
+}
+
+/* 7. Pastel Bars: Tab Tracks, Table Header Bars, Progress & Chart Bars (แถบต่างๆ โทนพาสเทล) */
+/* Segmented Tab Bar Tracks across Modules */
+.light div.bg-zinc-950.p-1.rounded-xl,
+.light div.bg-slate-950.p-1.rounded-xl,
+.light div.bg-zinc-950.p-0\.5.rounded-lg,
+.light div.bg-zinc-900.p-1.rounded-xl,
+.light div[class*="bg-zinc-950/"].p-1\.5 {
+  background-color: #f2f5fc !important;
+  border-color: #dfe6f5 !important;
+}
+
+/* Active tabs inside pastel tab tracks */
+.light div.bg-zinc-950.p-1.rounded-xl > button.bg-zinc-800,
+.light div.bg-slate-950.p-1.rounded-xl > button.bg-zinc-800 {
+  background-color: #e3ecff !important;
+  color: #2f3e82 !important;
+  border-color: #c7d6fc !important;
+  box-shadow: 0 1px 3px rgba(99, 102, 241, 0.12) !important;
+}
+
+/* Table Header Bars */
+.light thead.bg-zinc-950,
+.light thead.bg-slate-950,
+.light thead[class*="bg-slate-950/"] {
+  background-color: #f3f6fd !important;
+  color: #3e4c8a !important;
+  border-color: #e2e8f5 !important;
+}
+
+.light thead th {
+  color: #3e4c8a !important;
+}
+
+/* Progress Bar Tracks & Chart Bar Tracks */
+.light div.bg-zinc-950.rounded-full,
+.light div.bg-slate-950.rounded-full,
+.light div.bg-zinc-950.rounded-t-md,
+.light div.bg-zinc-950.rounded-t {
+  background-color: #eff3fa !important;
+}
+
+.light div.bg-zinc-800\/60 {
+  background-color: #e2e8f3 !important;
+}
+
+.light div.bg-zinc-600 {
+  background-color: #c7d5f8 !important;
+}
+
+.light div.bg-cyan-700\/80 {
+  background-color: #a5dcfb !important;
+}
+
+.light div[class*="from-emerald-600"][class*="to-teal-400"],
+.light div[class*="from-emerald-500"][class*="to-cyan-300"] {
+  background: linear-gradient(180deg, #86efac 0%, #7dd3fc 100%) !important;
+}
+
+.light div[class*="from-cyan-600"][class*="to-teal-400"] {
+  background: linear-gradient(180deg, #93c5fd 0%, #5eead4 100%) !important;
+}
+
+.light div.bg-emerald-500.rounded-full,
+.light div.bg-emerald-500.h-full {
+  background-color: #6ee7b7 !important;
+}
+
+.light div.bg-amber-500.rounded-full,
+.light div.bg-amber-500.h-full {
+  background-color: #fcd34d !important;
+}
+
+.light div.bg-rose-500.rounded-full,
+.light div.bg-rose-500.h-full {
+  background-color: #fda4af !important;
+}
+
+/* Pastel Heatmap Intensity Cells */
+.light .bg-emerald-700\/80 {
+  background-color: #a7f3d0 !important;
+  border-color: #6ee7b7 !important;
+  color: #065f46 !important;
+}
+.light .bg-emerald-500.border-emerald-400 {
+  background-color: #6ee7b7 !important;
+  border-color: #34d399 !important;
+  color: #064e3b !important;
+}
+.light .bg-teal-700\/80 {
+  background-color: #99f6e4 !important;
+  border-color: #5eead4 !important;
+  color: #115e59 !important;
+}
+.light .bg-teal-500.border-teal-400 {
+  background-color: #5eead4 !important;
+  border-color: #2dd4bf !important;
+  color: #134e4a !important;
+}
+
+/* Calendar Selected & Today Day Cells */
+.light .bg-cyan-500.rounded-full {
+  background-color: #bae6fd !important;
+  color: #075985 !important;
+}
+.light .bg-emerald-500.rounded-full {
+  background-color: #bbf7d0 !important;
+  color: #065f46 !important;
+}
+
+/* Crisp Semantic Text Colors for Light Mode Readability */
+.light .text-emerald-400,
+.light .text-emerald-300,
+.light .text-emerald-200 {
+  color: #0f766e !important;
+}
+
+.light .text-cyan-400,
+.light .text-cyan-300 {
+  color: #0369a1 !important;
+}
+
+.light .text-teal-400,
+.light .text-teal-300 {
+  color: #0d9488 !important;
+}
+
+.light .text-amber-400,
+.light .text-amber-300 {
+  color: #b45309 !important;
+}
+
+.light .text-rose-400,
+.light .text-rose-300 {
+  color: #be123c !important;
+}
+
+.light .text-indigo-400,
+.light .text-indigo-300 {
+  color: #4f46e5 !important;
+}
+
+.light .text-purple-400,
+.light .text-purple-300 {
+  color: #7e22ce !important;
+}
+
+.light .text-blue-400,
+.light .text-blue-300 {
+  color: #1d4ed8 !important;
+}
+
+/* Service Lifecycle Timeline Pastel Refinements */
+.light .lifecycle-line-completed {
+  background-color: #6ee7b7 !important;
+}
+.light .lifecycle-line-error {
+  background-color: #fda4af !important;
+}
+.light .lifecycle-line-upcoming {
+  background-color: #dce4f4 !important;
+}
+.light .lifecycle-timeline .lifecycle-node-upcoming {
+  background-color: #f8faff !important;
+  border-color: #cbd5e1 !important;
+  color: #64748b !important;
+}
+.light .lifecycle-timeline button.lifecycle-node-completed {
+  background-color: #dcfce7 !important;
+  border-color: #6ee7b7 !important;
+  color: #065f46 !important;
+}
+.light .lifecycle-timeline button.lifecycle-node-current {
+  background-color: #e0f2fe !important;
+  border-color: #7dd3fc !important;
+  color: #075985 !important;
+}
+.light .lifecycle-timeline button.lifecycle-node-error {
+  background-color: #ffe4e6 !important;
+  border-color: #fda4af !important;
+  color: #9f1239 !important;
+}
+
+/* ============================================================================
+   Subtle Status Badge Background Transitions & Ambient Pulse Animations
+   ============================================================================ */
+@keyframes statusPulseAmberDark {
+  0%, 100% {
+    background-color: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.30);
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+  50% {
+    background-color: rgba(245, 158, 11, 0.25);
+    border-color: rgba(251, 191, 36, 0.52);
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.10);
+  }
+}
+
+@keyframes statusPulsePurpleDark {
+  0%, 100% {
+    background-color: rgba(168, 85, 247, 0.14);
+    border-color: rgba(168, 85, 247, 0.30);
+    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0);
+  }
+  50% {
+    background-color: rgba(168, 85, 247, 0.25);
+    border-color: rgba(192, 132, 252, 0.52);
+    box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.12);
+  }
+}
+
+@keyframes statusPulseRoseDark {
+  0%, 100% {
+    background-color: rgba(244, 63, 94, 0.14);
+    border-color: rgba(244, 63, 94, 0.30);
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0);
+  }
+  50% {
+    background-color: rgba(244, 63, 94, 0.25);
+    border-color: rgba(251, 113, 133, 0.52);
+    box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.12);
+  }
+}
+
+@keyframes statusPulseCyanDark {
+  0%, 100% {
+    background-color: rgba(6, 182, 212, 0.14);
+    border-color: rgba(6, 182, 212, 0.30);
+    box-shadow: 0 0 0 0 rgba(6, 182, 212, 0);
+  }
+  50% {
+    background-color: rgba(6, 182, 212, 0.24);
+    border-color: rgba(34, 211, 238, 0.52);
+    box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.12);
+  }
+}
+
+/* Pastel Light Mode Keyframes */
+@keyframes statusPulseAmberLight {
+  0%, 100% {
+    background-color: #fef3c7;
+    border-color: #fde68a;
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+  50% {
+    background-color: #fde68a;
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.22);
+  }
+}
+
+@keyframes statusPulsePurpleLight {
+  0%, 100% {
+    background-color: #f3e8ff;
+    border-color: #e9d5ff;
+    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0);
+  }
+  50% {
+    background-color: #e9d5ff;
+    border-color: #c084fc;
+    box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.22);
+  }
+}
+
+@keyframes statusPulseRoseLight {
+  0%, 100% {
+    background-color: #ffe4e6;
+    border-color: #fecdd3;
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0);
+  }
+  50% {
+    background-color: #fecdd3;
+    border-color: #fda4af;
+    box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.22);
+  }
+}
+
+@keyframes statusPulseCyanLight {
+  0%, 100% {
+    background-color: #e0f2fe;
+    border-color: #bae6fd;
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0);
+  }
+  50% {
+    background-color: #bae6fd;
+    border-color: #7dd3fc;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+  }
+}
+
+.status-badge-pulse-amber {
+  animation: statusPulseAmberDark 2.6s ease-in-out infinite;
+}
+.status-badge-pulse-purple {
+  animation: statusPulsePurpleDark 2.4s ease-in-out infinite;
+}
+.status-badge-pulse-rose {
+  animation: statusPulseRoseDark 2.6s ease-in-out infinite;
+}
+.status-badge-pulse-cyan {
+  animation: statusPulseCyanDark 2.4s ease-in-out infinite;
+}
+
+.light .status-badge-pulse-amber {
+  animation: statusPulseAmberLight 2.6s ease-in-out infinite;
+}
+.light .status-badge-pulse-purple {
+  animation: statusPulsePurpleLight 2.4s ease-in-out infinite;
+}
+.light .status-badge-pulse-rose {
+  animation: statusPulseRoseLight 2.6s ease-in-out infinite;
+}
+.light .status-badge-pulse-cyan {
+  animation: statusPulseCyanLight 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-badge-pulse-amber,
+  .status-badge-pulse-purple,
+  .status-badge-pulse-rose,
+  .status-badge-pulse-cyan,
+  .light .status-badge-pulse-amber,
+  .light .status-badge-pulse-purple,
+  .light .status-badge-pulse-rose,
+  .light .status-badge-pulse-cyan {
+    animation: none !important;
+  }
+}
+
+
+/* Print Stylesheet for Report Printing */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+  header, aside, .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-modal-root {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+  }
+  .print-modal-sheet {
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-reset-scroll {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
